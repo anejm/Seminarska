@@ -1,3 +1,5 @@
+package seminarska;
+
 import org.omnetpp.queueing.PassiveQueue;
 import org.omnetpp.queueing.Source;
 import org.omnetpp.queueing.Sink;

@@ -1,6 +1,9 @@
+package seminarska;
+
 import org.omnetpp.queueing.Router;
 import org.omnetpp.queueing.Source;
 import org.omnetpp.queueing.Queue;
+import org.omnetpp.queueing.Server;
 import org.omnetpp.queueing.Sink;
 
 network MM1
@@ -14,17 +17,20 @@ network MM1
         }
 
         router: Router {
-            parameters:
-                routingAlgorithm = "random";
-                @display("p=200,175");
+        	@display("p=200,175");
         }
 
         queue[c]: Queue {
             parameters:
-                serviceTime = exponential(1s);
                 capacity = -1;
                 fifo = true;
             	@display("p=350,75");
+        }
+
+        server[c]: Server {
+            parameters:
+                serviceTime = exponential(1s);
+            	@display("p=450,75");
         }
 
         sink: Sink {
@@ -36,6 +42,7 @@ network MM1
 
         for i=0..c-1 {
             router.out++ --> queue[i].in++;
-            queue[i].out --> sink.in++;
+            queue[i].out --> server[i].in++;
+            server[i].out --> sink.in++;
         }
 }
