@@ -1,4 +1,4 @@
-package seminarska;
+package seminarska1;
 
 import org.omnetpp.queueing.PassiveQueue;
 import org.omnetpp.queueing.Source;
